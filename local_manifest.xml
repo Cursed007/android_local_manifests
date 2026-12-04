@@ -1,83 +1,73 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <manifest>
-  <!-- Remotes -->
-  <remote name="gh" fetch="https://github.com/" />
-  <remote name="gl" fetch="https://gitlab.com/" />
-
-  <!-- Device trees -->
-  <project path="device/xiaomi/dash" name="oss-dash/android_device_xiaomi_dash" remote="gh" revision="lineage-24.0" />
-  <project path="device/xiaomi/dash-miuicamera" name="oss-dash/android_device_xiaomi_dash-miuicamera" remote="gh" revision="lineage-24.0" />
-
-  <!-- Vendor blobs -->
-  <project path="vendor/xiaomi/dash" name="oss-dash/proprietary_vendor_xiaomi_dash" remote="gl" revision="lineage-24.0" />
-  <project path="vendor/xiaomi/dash-miuicamera" name="oss-dash/proprietary_vendor_xiaomi_dash-miuicamera" remote="gl" revision="lineage-24.0" />
-
-  <!-- Hardware -->
-  <project path="hardware/mediatek" name="oss-dash/android_hardware_mediatek" remote="gh" revision="lineage-24.0" />
-  <project path="hardware/xiaomi" name="oss-dash/android_hardware_xiaomi" remote="gh" revision="lineage-24.0" />
-
-  <!-- Sepolicy -->
-  <project path="device/mediatek/sepolicy_vndr" name="oss-dash/android_device_mediatek_sepolicy_vndr" remote="gh" revision="lineage-24.0" />
-
-  <!-- Vendor keys -->
-  <project path="vendor/evolution-priv/keys" name="oss-dash/android_vendor_evolution-priv_keys" remote="gh" revision="lineage-24.0" />
-
-  <!-- Dolby -->
-  <project path="packages/apps/LunarisDolby" name="oss-dash/android_packages_apps_LunarisDolby" remote="gh" revision="lineage-24.0" />
-
-  <!-- Patches -->
-  <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" />
-  <project path="vendor/qcom/opensource/vibrator" name="oss-dash/android_vendor_qcom_opensource_vibrator" remote="gh" revision="lineage-24.0" />
-  <remove-project name="packages_modules_Wifi" />
-  <project path="packages/modules/Wifi" name="oss-dash/android_packages_modules_Wifi" remote="gh" revision="cnb" />
-  <remove-project name="packages_apps_Settings" />
-  <project path="packages/apps/Settings" name="oss-dash/android_packages_apps_Settings" remote="gh" revision="cnb" />
-
-  <!-- Kernel -->
-  <project path="kernel/platform/kernel-6.6/kernel-6.6" name="oss-dash-kernel/android_kernel" remote="gh" revision="lineage-24.0" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/kernel_device_modules-6.6" name="oss-dash-kernel/android_kernel_device_modules" remote="gh" revision="lineage-24.0" groups="kernel-platform,kernel-platform-66">
+  <remote name="dash-gh" fetch="https://github.com/" />
+  <remote name="dash-gl" fetch="https://gitlab.com/" />
+  <remote name="dash-aosp" fetch="https://android.googlesource.com/" />
+  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="3a71245cac41760e26f76d75be0b16e6e3d12bb1" upstream="refs/heads/crdroid-android-17" />
+  <project path="device/xiaomi/dash-miuicamera" name="oss-dash/android_device_xiaomi_dash-miuicamera" remote="dash-gh" revision="13549aedcc2439014c62a5ab42056cfd606aab44" upstream="lineage-24.0" />
+  <project path="vendor/xiaomi/dash" name="oss-dash/proprietary_vendor_xiaomi_dash" remote="dash-gl" revision="40baa7101d3b48911574c59c495fc5065f2b98d6" upstream="lineage-24.0" />
+  <project path="vendor/xiaomi/dash-miuicamera" name="oss-dash/proprietary_vendor_xiaomi_dash-miuicamera" remote="dash-gl" revision="6ed36c8459f164a477f4aa75b66606844adbc02b" upstream="lineage-24.0" />
+  <project path="hardware/mediatek" name="Cursed007/android_hardware_mediatek" remote="dash-gh" revision="0a545815fd0c0f9601d3f21bf8aa5b0a8600a123" upstream="refs/heads/crdroid-android-17" />
+  <project path="hardware/xiaomi" name="oss-dash/android_hardware_xiaomi" remote="dash-gh" revision="1a2a4f7b37f9d80687e919b4082f2ba5aacc9eed" upstream="lineage-24.0" />
+  <project path="device/mediatek/sepolicy_vndr" name="oss-dash/android_device_mediatek_sepolicy_vndr" remote="dash-gh" revision="f5a399ce7d3dc0bfef39d64a3ccfd57e2022d324" upstream="lineage-24.0" />
+  <project path="packages/apps/LunarisDolby" name="oss-dash/android_packages_apps_LunarisDolby" remote="dash-gh" revision="300aa6369dbf4f3e81fa339c67bafc4b39f33a90" upstream="lineage-24.0" />
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" optional="true" />
+  <project path="vendor/qcom/opensource/vibrator" name="oss-dash/android_vendor_qcom_opensource_vibrator" remote="dash-gh" revision="2a811074cb625981a1cafd9b971942d12268cabf" upstream="lineage-24.0" />
+  <project path="kernel/platform/kernel-6.6/kernel-6.6" name="oss-dash-kernel/android_kernel" remote="dash-gh" revision="ff6e301909b25522ea6c6ac10a9ea6b2a7f99dd8" groups="kernel-platform,kernel-platform-66" upstream="lineage-24.0" />
+  <project path="kernel/platform/kernel-6.6/kernel_device_modules-6.6" name="Cursed007/android_kernel_device_modules" remote="dash-gh" revision="01e7ecc5227f00303f50f49096dfafa02ed2716d" groups="kernel-platform,kernel-platform-66" upstream="refs/heads/crdroid-android-17">
     <linkfile src="kernel/kleaf/device.bazelrc" dest="kernel/platform/kernel-6.6/device.bazelrc" />
     <linkfile src="kernel/kleaf/build.sh" dest="kernel/platform/kernel-6.6/build.sh" />
   </project>
-  <project path="kernel/platform/kernel-6.6/vendor/mediatek/kernel_modules" name="oss-dash-kernel/android_kernel_vendor_mediatek_kernel_modules" remote="gh" revision="lineage-24.0" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/build/bazel_mgk_rules" name="oss-dash-kernel/android_kernel_build_bazel_mgk_rules" remote="gh" revision="lineage-24.0" groups="kernel-platform,kernel-platform-66">
+  <project path="kernel/platform/kernel-6.6/vendor/mediatek/kernel_modules" name="oss-dash-kernel/android_kernel_vendor_mediatek_kernel_modules" remote="dash-gh" revision="7d5a7d8d3d8de96bf23168174d88692b40cfe903" groups="kernel-platform,kernel-platform-66" upstream="lineage-24.0" />
+  <project path="kernel/platform/kernel-6.6/build/bazel_mgk_rules" name="oss-dash-kernel/android_kernel_build_bazel_mgk_rules" remote="dash-gh" revision="3de9e2dd3cbcfec8a4ec4b85a5b18fca226da05f" groups="kernel-platform,kernel-platform-66" upstream="lineage-24.0">
     <linkfile src="kleaf/bazel.WORKSPACE" dest="kernel/platform/kernel-6.6/WORKSPACE" />
     <linkfile src="kleaf/bazel.sh" dest="kernel/platform/kernel-6.6/tools/bazel" />
   </project>
-
-  <!-- AOSP 6.6 kernel platform: kleaf tooling, prebuilts, deps (no linkfiles: MGK owns WORKSPACE/tools/bazel). -->
-  <project path="kernel/platform/kernel-6.6/build/kernel" name="kernel/build" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/build/bazel_common_rules" name="platform/build/bazel_common_rules" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/common" name="kernel/common" revision="android15-6.6-2026-07" upstream="android15-6.6-2026-07" dest-branch="android15-6.6-2026-07" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/kernel/configs" name="kernel/configs" revision="main" upstream="main" dest-branch="main" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/common-modules/wonder" name="kernel/common-modules/wonder" revision="144825c631d444dc7219c7affaea3e717b27df4c" upstream="android15-6.6" dest-branch="android15-6.6" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/common-modules/trusty" name="kernel/common-modules/trusty" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/common-modules/virtio-media" name="platform/external/virtio-media" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/common-modules/virtual-device" name="kernel/common-modules/virtual-device" revision="211d96f861e1d6061ecb6bbe6e289ce8bf144290" upstream="android15-6.6" dest-branch="android15-6.6" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/build-tools" name="platform/prebuilts/build-tools" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/clang-tools" name="platform/prebuilts/clang-tools" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/rust" name="platform/prebuilts/rust" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/tools/mkbootimg" name="platform/system/tools/mkbootimg" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/jdk/jdk11" name="platform/prebuilts/jdk/jdk11" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/prebuilts/ndk-r26" name="toolchain/prebuilts/ndk/r26" revision="main-kernel-build-2024" remote="aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/libcap-ng" name="platform/external/libcap-ng" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/libcap" name="platform/external/libcap" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazel-skylib" name="platform/external/bazel-skylib" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-bazel-central-registry" name="platform/external/bazelbuild-bazel-central-registry" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-platforms" name="platform/external/bazelbuild-platforms" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-apple_support" name="platform/external/bazelbuild-apple_support" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_cc" name="platform/external/bazelbuild-rules_cc" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_java" name="platform/external/bazelbuild-rules_java" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_license" name="platform/external/bazelbuild-rules_license" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_pkg" name="platform/external/bazelbuild-rules_pkg" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_python" name="platform/external/bazelbuild-rules_python" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/python/absl-py" name="platform/external/python/absl-py" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/lz4" name="platform/external/lz4" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/pigz" name="platform/external/pigz" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/toybox" name="platform/external/toybox" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/zlib" name="platform/external/zlib" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
-  <project path="kernel/platform/kernel-6.6/external/zopfli" name="platform/external/zopfli" revision="main-kernel-build-2024" remote="aosp" groups="kernel-platform,kernel-platform-66" />
+  <project path="kernel/platform/kernel-6.6/build/kernel" name="kernel/build" revision="81ddfc7c76ff04134389bc93d3eccd078f093839" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/build/bazel_common_rules" name="platform/build/bazel_common_rules" revision="9530bee133971f25758a2e1085755200999ca1bf" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/common" name="kernel/common" revision="09d629c974d21a58ee9ff9a38c41151fa66423ad" upstream="android15-6.6-2026-07" dest-branch="android15-6.6-2026-07" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" />
+  <project path="kernel/platform/kernel-6.6/kernel/configs" name="kernel/configs" revision="bd79f38685cf939ab836dd8ddd2e01506ccff47a" upstream="main" dest-branch="main" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" />
+  <project path="kernel/platform/kernel-6.6/common-modules/wonder" name="kernel/common-modules/wonder" revision="144825c631d444dc7219c7affaea3e717b27df4c" upstream="android15-6.6" dest-branch="android15-6.6" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" />
+  <project path="kernel/platform/kernel-6.6/common-modules/trusty" name="kernel/common-modules/trusty" revision="98978dd77173b8b4ce131b29752a882913a9bac3" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/common-modules/virtio-media" name="platform/external/virtio-media" revision="9b36409c9bc97ca7411751185f7139f05ac990ca" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/common-modules/virtual-device" name="kernel/common-modules/virtual-device" revision="211d96f861e1d6061ecb6bbe6e289ce8bf144290" upstream="android15-6.6" dest-branch="android15-6.6" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" revision="62dc563017359bca29c4a08f5f27d8ecae763462" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" name="platform/prebuilts/gcc/linux-x86/host/x86_64-linux-glibc2.17-4.8" revision="739d8a41b6096d384338a62995a04739aff8693d" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/build-tools" name="platform/prebuilts/build-tools" revision="bfa65e7422cc88dc64ef3ca224daf214a77fb4d5" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/clang-tools" name="platform/prebuilts/clang-tools" revision="1634c6a556d1f2c24897bf74156c6449486e8941" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" revision="b46264b70e3cdf70d08c9ae2df6ea3002b242ebc" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/rust" name="platform/prebuilts/rust" revision="442511af884f074018466f85b4daadd4b0ac0050" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/tools/mkbootimg" name="platform/system/tools/mkbootimg" revision="f5c284e8998dd8a085cf027bb518b6c2b84cf744" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/jdk/jdk11" name="platform/prebuilts/jdk/jdk11" revision="c6c90521b7c317f13d41bbd9336a8d45ee202cec" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/prebuilts/ndk-r26" name="toolchain/prebuilts/ndk/r26" revision="abad5cbde7eb9684e37d7569810743a8a34826af" remote="dash-aosp" clone-depth="1" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/libcap-ng" name="platform/external/libcap-ng" revision="2bcc92ae19481dd2b8d3ce3abdfbbee49261abe6" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/libcap" name="platform/external/libcap" revision="8729338c078737da57a8b63ee88016799dfb4cdb" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazel-skylib" name="platform/external/bazel-skylib" revision="6b103c40d8113f001475d5e13672922ef2aa0e5a" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-bazel-central-registry" name="platform/external/bazelbuild-bazel-central-registry" revision="7018452ffac4fc070b29d5c5c872bac3c746a06a" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-platforms" name="platform/external/bazelbuild-platforms" revision="04d937168075c80205c96f31752000e9de759adb" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-apple_support" name="platform/external/bazelbuild-apple_support" revision="f6003e1e3763f8aad9fb9acae79cfa5fff9ae988" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_cc" name="platform/external/bazelbuild-rules_cc" revision="5d626dcf48e0e97933b48456a86966971799c9e9" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_java" name="platform/external/bazelbuild-rules_java" revision="8e548c7053dffd1717d565f0409a88992f401da1" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_license" name="platform/external/bazelbuild-rules_license" revision="f578df4fd057ffe2023728444759535685631548" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_pkg" name="platform/external/bazelbuild-rules_pkg" revision="f91631bcb97956f7bdf4cdf7523d5d2e63f85b5c" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/bazelbuild-rules_python" name="platform/external/bazelbuild-rules_python" revision="f71847ac898655b67634bb14e77a7408c4fb5e00" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/python/absl-py" name="platform/external/python/absl-py" revision="9ae5a78fc57c3cd539398373ae39601a8b923e62" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/lz4" name="platform/external/lz4" revision="124599333514066524f55f5f41fbf0d46212e598" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/pigz" name="platform/external/pigz" revision="9bc9fa17d499ddde88b77820f6d063e16c0cdd42" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/toybox" name="platform/external/toybox" revision="91f90361fc563025e6d152d68d2072109500d602" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/zlib" name="platform/external/zlib" revision="b34cd2e4371556e913ad9801a924a891c74d1463" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <project path="kernel/platform/kernel-6.6/external/zopfli" name="platform/external/zopfli" revision="36c79f00e5229800d2aaa13fc42c301ec8ef1153" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
+  <extend-project name="crdroidandroid/android" revision="868b783bf2cc15f57a540104d3b436cc3fc36796" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_vendor_crdroid" revision="f0c44f853594491def41e3a2f114e1ba87783c86" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_packages_modules_Wifi" revision="98177c3867e10bab36737e2c4d375be80459763f" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_packages_apps_Settings" revision="35c88afd1f1b8214253c5e6268d7dad605a4bae2" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_system_core" revision="5247f33f4e9ebc8ce132ed170c6b9b9ba1cade59" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_packages_modules_Permission" revision="6a48230452a7f839ee222ce4ee185046c7dd10b2" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_build_soong" revision="c69c4dfcbbf2f14b22f8c7475b84a1b318590687" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_system_sepolicy" revision="96cb3333cc4ff6f5a3811c8c84a0baca6a03cdb2" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_lineage-sdk" revision="f68b5640ae85a3b33e7654092fb3c943bc09eed6" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_packages_modules_Bluetooth" revision="f931ae142d015d9e73ab675687ee4f70b10f60b2" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_frameworks_av" revision="c1b90a5c5f9524527c0e78da627cfcf0c2771412" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_frameworks_opt_telephony" revision="3c170487f491c285b0447d4f7ff38ba37624e714" upstream="refs/heads/17.0" />
+  <extend-project name="crdroidandroid/android_packages_services_Telephony" revision="f641f3e965542775dc523a9328d78fe16a3e76ed" upstream="refs/heads/17.0" />
 </manifest>

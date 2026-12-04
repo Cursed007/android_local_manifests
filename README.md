@@ -9,7 +9,7 @@ git clone --branch crdroid-android-17 --single-branch \
     https://github.com/Cursed007/android_local_manifests.git .repo/local_manifests
 repo sync -c
 python3 device/xiaomi/dash/rom-integration/select_components.py \
-    --build . --state ../dash-user-components --variant user --verify-only
+    --build . --state ../dash-user-components --variant user --in-place --verify-only
 ```
 
-Remove `--verify-only` to build. The selector needs Python 3.11 or newer and a Linux host that permits bubblewrap mount namespaces. The device tree supplies the crDroid component revisions and the three text changes for the pinned vendor tree. See `device/xiaomi/dash/rom-integration/README.md` for details.
+Remove `--verify-only` to build. The in-place selector uses Python 3.11 or newer and Git. It runs on ServerHive without mount namespaces. For a clean build, set OUT_DIR to an empty directory. The device tree supplies the crDroid component revisions and the three text changes for the pinned vendor tree. See `device/xiaomi/dash/rom-integration/README.md` for details.

@@ -8,8 +8,9 @@ repo init -u https://github.com/crdroidandroid/android.git \
 git clone --branch crdroid-android-17 --single-branch \
     https://github.com/Cursed007/android_local_manifests.git .repo/local_manifests
 repo sync -c
-python3 device/xiaomi/dash/rom-integration/select_components.py \
-    --build . --state ../dash-user-components --variant user --in-place --verify-only
+source build/envsetup.sh
+breakfast dash user
+m bacon
 ```
 
-Remove `--verify-only` to build. The in-place selector uses Python 3.11 or newer and Git. It runs on ServerHive without mount namespaces. For a clean build, set OUT_DIR to an empty directory. The device tree supplies the crDroid component revisions and the three text changes for the pinned vendor tree. See `device/xiaomi/dash/rom-integration/README.md` for details.
+The device tree owns Dash overlays, hardware configuration, and recovery packaging. The manifest selects the Wi-Fi, Settings, Soong, Lineage SDK, Bluetooth, and media framework forks by commit. Each fork carries its changes as regular commits on `crdroid-android-17`.

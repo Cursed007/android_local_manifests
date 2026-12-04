@@ -3,7 +3,7 @@
   <remote name="dash-gh" fetch="https://github.com/" />
   <remote name="dash-gl" fetch="https://gitlab.com/" />
   <remote name="dash-aosp" fetch="https://android.googlesource.com/" />
-  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="585b7e13fe679842fd9bb73c6942a649fd02ef01" upstream="refs/heads/crdroid-android-17" />
+  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="051910265c8bd621d7063a9ef4c1a7f533b17876" upstream="refs/heads/crdroid-android-17" />
   <project path="device/xiaomi/dash-miuicamera" name="oss-dash/android_device_xiaomi_dash-miuicamera" remote="dash-gh" revision="13549aedcc2439014c62a5ab42056cfd606aab44" upstream="lineage-24.0" />
   <project path="vendor/xiaomi/dash" name="oss-dash/proprietary_vendor_xiaomi_dash" remote="dash-gl" revision="40baa7101d3b48911574c59c495fc5065f2b98d6" upstream="lineage-24.0" />
   <project path="vendor/xiaomi/dash-miuicamera" name="oss-dash/proprietary_vendor_xiaomi_dash-miuicamera" remote="dash-gl" revision="6ed36c8459f164a477f4aa75b66606844adbc02b" upstream="lineage-24.0" />
@@ -59,15 +59,21 @@
   <project path="kernel/platform/kernel-6.6/external/zopfli" name="platform/external/zopfli" revision="36c79f00e5229800d2aaa13fc42c301ec8ef1153" remote="dash-aosp" groups="kernel-platform,kernel-platform-66" upstream="main-kernel-build-2024" />
   <extend-project name="crdroidandroid/android" revision="868b783bf2cc15f57a540104d3b436cc3fc36796" upstream="refs/heads/17.0" />
   <extend-project name="crdroidandroid/android_vendor_crdroid" revision="f0c44f853594491def41e3a2f114e1ba87783c86" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_packages_modules_Wifi" revision="98177c3867e10bab36737e2c4d375be80459763f" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_packages_apps_Settings" revision="35c88afd1f1b8214253c5e6268d7dad605a4bae2" upstream="refs/heads/17.0" />
+  <remove-project name="crdroidandroid/android_packages_modules_Wifi" />
+  <project name="Cursed007/android_packages_modules_Wifi" path="packages/modules/Wifi" remote="dash-gh" revision="eb0d43df32ec4c9ec2be0de61085db9025d86a51" upstream="refs/heads/crdroid-android-17" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <remove-project name="crdroidandroid/android_packages_apps_Settings" />
+  <project name="Cursed007/android_packages_apps_Settings" path="packages/apps/Settings" remote="dash-gh" revision="fca6aa2b06cecca36e6d81ed944bd916180ffd18" upstream="refs/heads/crdroid-android-17" groups="pdk-cw-tvc,pdk-fs,sysui-studio" />
   <extend-project name="crdroidandroid/android_system_core" revision="5247f33f4e9ebc8ce132ed170c6b9b9ba1cade59" upstream="refs/heads/17.0" />
   <extend-project name="crdroidandroid/android_packages_modules_Permission" revision="6a48230452a7f839ee222ce4ee185046c7dd10b2" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_build_soong" revision="c69c4dfcbbf2f14b22f8c7475b84a1b318590687" upstream="refs/heads/17.0" />
+  <remove-project name="crdroidandroid/android_build_soong" />
+  <project name="Cursed007/android_build_soong" path="build/soong" remote="dash-gh" revision="753fc86ed6ad7494c9c89ac5c10ba3b814c20264" upstream="refs/heads/crdroid-android-17" groups="pdk,sysui-studio,tradefed" />
   <extend-project name="crdroidandroid/android_system_sepolicy" revision="96cb3333cc4ff6f5a3811c8c84a0baca6a03cdb2" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_lineage-sdk" revision="f68b5640ae85a3b33e7654092fb3c943bc09eed6" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_packages_modules_Bluetooth" revision="f931ae142d015d9e73ab675687ee4f70b10f60b2" upstream="refs/heads/17.0" />
-  <extend-project name="crdroidandroid/android_frameworks_av" revision="c1b90a5c5f9524527c0e78da627cfcf0c2771412" upstream="refs/heads/17.0" />
+  <remove-project name="crdroidandroid/android_lineage-sdk" />
+  <project name="Cursed007/android_lineage-sdk" path="lineage-sdk" remote="dash-gh" revision="e8d0d34dabfce6d387913f7da94a3053814dfbe7" upstream="refs/heads/crdroid-android-17" />
+  <remove-project name="crdroidandroid/android_packages_modules_Bluetooth" />
+  <project name="Cursed007/android_packages_modules_Bluetooth" path="packages/modules/Bluetooth" remote="dash-gh" groups="pdk" revision="f71db2e75fc69bac22aacf683fb28015ca23f538" upstream="refs/heads/crdroid-android-17" />
+  <remove-project name="crdroidandroid/android_frameworks_av" />
+  <project name="Cursed007/android_frameworks_av" path="frameworks/av" remote="dash-gh" groups="pdk,sysui-studio" revision="546621b5387312c6a5e41547662503c97c55f22e" upstream="refs/heads/crdroid-android-17" />
   <extend-project name="crdroidandroid/android_frameworks_opt_telephony" revision="3c170487f491c285b0447d4f7ff38ba37624e714" upstream="refs/heads/17.0" />
   <extend-project name="crdroidandroid/android_packages_services_Telephony" revision="f641f3e965542775dc523a9328d78fe16a3e76ed" upstream="refs/heads/17.0" />
 </manifest>

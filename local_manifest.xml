@@ -3,7 +3,7 @@
   <remote name="dash-gh" fetch="https://github.com/" />
   <remote name="dash-gl" fetch="https://gitlab.com/" />
   <remote name="dash-aosp" fetch="https://android.googlesource.com/" />
-  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="3f44cb06e44d0b122e89fea0c5e7bfeec8115188" upstream="refs/heads/crdroid-android-17" />
+  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="aa0e28a0cc114ea150e5076858c237fe3526265f" upstream="refs/heads/crdroid-android-17" />
   <project path="device/xiaomi/dash-miuicamera" name="oss-dash/android_device_xiaomi_dash-miuicamera" remote="dash-gh" revision="13549aedcc2439014c62a5ab42056cfd606aab44" upstream="lineage-24.0" />
   <project path="vendor/xiaomi/dash" name="oss-dash/proprietary_vendor_xiaomi_dash" remote="dash-gl" revision="40baa7101d3b48911574c59c495fc5065f2b98d6" upstream="lineage-24.0" />
   <project path="vendor/xiaomi/dash-miuicamera" name="oss-dash/proprietary_vendor_xiaomi_dash-miuicamera" remote="dash-gl" revision="6ed36c8459f164a477f4aa75b66606844adbc02b" upstream="lineage-24.0" />

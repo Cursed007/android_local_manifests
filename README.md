@@ -14,3 +14,5 @@ m bacon
 ```
 
 The device tree owns Dash overlays, hardware configuration, and recovery packaging. The manifest selects the Wi-Fi, Settings, Soong, Lineage SDK, Bluetooth, and media framework forks by commit. Each fork carries its changes as regular commits on `crdroid-android-17`.
+
+[Initial release and checksums](releases/crdroid/2026-12-05/README.md)

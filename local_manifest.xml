@@ -3,14 +3,9 @@
   <remote name="dash-gh" fetch="https://github.com/" />
   <remote name="dash-gl" fetch="https://gitlab.com/" />
   <remote name="dash-aosp" fetch="https://android.googlesource.com/" />
-  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="d8abf3e00edb4a3e99c48fd5ea2f36039502818d" upstream="refs/heads/crdroid-android-17" />
-  <project path="device/xiaomi/dash-miuicamera" name="oss-dash/android_device_xiaomi_dash-miuicamera" remote="dash-gh" revision="13549aedcc2439014c62a5ab42056cfd606aab44" upstream="lineage-24.0" />
-  <project path="vendor/xiaomi/dash" name="oss-dash/proprietary_vendor_xiaomi_dash" remote="dash-gl" revision="40baa7101d3b48911574c59c495fc5065f2b98d6" upstream="lineage-24.0" />
-  <project name="Cursed007/android_vendor_xiaomi_dash_config" path="vendor/xiaomi/dash-config" remote="dash-gh" revision="ef47ef694c4b449a5d99568fed7406995b87002e" upstream="refs/heads/crdroid-android-17">
-    <copyfile src="proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml" dest="vendor/xiaomi/dash/proprietary/vendor/etc/displayconfig/display_id_4627039422300187648.xml" />
-    <copyfile src="proprietary/vendor/firmware/wifi.cfg" dest="vendor/xiaomi/dash/proprietary/vendor/firmware/wifi.cfg" />
-  </project>
-  <project path="vendor/xiaomi/dash-miuicamera" name="oss-dash/proprietary_vendor_xiaomi_dash-miuicamera" remote="dash-gl" revision="6ed36c8459f164a477f4aa75b66606844adbc02b" upstream="lineage-24.0" />
+  <project path="device/xiaomi/dash" name="Cursed007/android_device_xiaomi_dash" remote="dash-gh" revision="fb2321006291d7efe575b7600ffe42cc27131f82" upstream="refs/heads/crdroid-android-17" />
+  <project path="device/xiaomi/dash-miuicamera" name="Cursed007/android_device_xiaomi_dash-miuicamera" remote="dash-gh" revision="b576846d93d97be468cf60fd85e3714b71012862" upstream="refs/heads/crdroid-android-17" />
+  <project name="Cursed007/android_vendor_xiaomi_dash_config" path="vendor/xiaomi/dash-config" remote="dash-gh" revision="a1934a845df15a8146943b5dbe500fa351cf2aae" upstream="refs/heads/crdroid-android-17" />
   <project path="hardware/mediatek" name="Cursed007/android_hardware_mediatek" remote="dash-gh" revision="0a545815fd0c0f9601d3f21bf8aa5b0a8600a123" upstream="refs/heads/crdroid-android-17" />
   <project path="hardware/xiaomi" name="oss-dash/android_hardware_xiaomi" remote="dash-gh" revision="1a2a4f7b37f9d80687e919b4082f2ba5aacc9eed" upstream="lineage-24.0" />
   <project path="device/mediatek/sepolicy_vndr" name="oss-dash/android_device_mediatek_sepolicy_vndr" remote="dash-gh" revision="f5a399ce7d3dc0bfef39d64a3ccfd57e2022d324" upstream="lineage-24.0" />
@@ -18,7 +13,7 @@
   <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" optional="true" />
   <project path="vendor/qcom/opensource/vibrator" name="oss-dash/android_vendor_qcom_opensource_vibrator" remote="dash-gh" revision="2a811074cb625981a1cafd9b971942d12268cabf" upstream="lineage-24.0" />
   <project path="kernel/platform/kernel-6.6/kernel-6.6" name="oss-dash-kernel/android_kernel" remote="dash-gh" revision="ff6e301909b25522ea6c6ac10a9ea6b2a7f99dd8" groups="kernel-platform,kernel-platform-66" upstream="lineage-24.0" />
-  <project path="kernel/platform/kernel-6.6/kernel_device_modules-6.6" name="Cursed007/android_kernel_device_modules" remote="dash-gh" revision="3ebb8a2ca1aa44f140d55c8485d92258b6f7ba12" groups="kernel-platform,kernel-platform-66" upstream="refs/heads/crdroid-android-17">
+  <project path="kernel/platform/kernel-6.6/kernel_device_modules-6.6" name="Cursed007/android_kernel_device_modules" remote="dash-gh" revision="d2fb95645a25d9498d4634a9e44cb3dd24691144" groups="kernel-platform,kernel-platform-66" upstream="refs/heads/crdroid-android-17">
     <linkfile src="kernel/kleaf/device.bazelrc" dest="kernel/platform/kernel-6.6/device.bazelrc" />
     <linkfile src="kernel/kleaf/build.sh" dest="kernel/platform/kernel-6.6/build.sh" />
   </project>
@@ -80,4 +75,6 @@
   <project name="Cursed007/android_frameworks_av" path="frameworks/av" remote="dash-gh" groups="pdk,sysui-studio" revision="ed3905a8ac8f0bdb0dd6f2f9a01588a160dffbff" upstream="refs/heads/crdroid-android-17-13.2" />
   <extend-project name="crdroidandroid/android_frameworks_opt_telephony" revision="3c170487f491c285b0447d4f7ff38ba37624e714" upstream="refs/heads/17.0" />
   <extend-project name="crdroidandroid/android_packages_services_Telephony" revision="3d65c33c883cf3f73830bcc4de5ed0c0913f7ca7" upstream="refs/heads/17.0" />
+  <remove-project name="LineageOS/android_system_memory_libdmabufheap" optional="true" />
+  <project path="system/memory/libdmabufheap" name="Cursed007/android_system_memory_libdmabufheap" remote="dash-gh" revision="df56adf5e967d21592e308082a0aa132642a8f29" upstream="refs/heads/crdroid-android-17" />
 </manifest>
